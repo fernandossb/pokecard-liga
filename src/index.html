@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:;">
+  <title>POKECARD · Preços da coleção</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">POKECARD</div>
+      <h1>Preços da coleção</h1>
+    </div>
+    <div class="actions">
+      <button id="import" class="primary">Importar backup</button>
+      <button id="start">Começar / retomar</button>
+      <button id="restart" class="quiet" disabled>Recomeçar do zero</button>
+      <button id="pause" class="quiet">Pausar</button>
+      <button id="export" class="quiet">Exportar coleção com preços</button>
+    </div>
+  </header>
+  <main class="layout">
+    <section class="control-column">
+      <details class="card instructions" open>
+        <summary><strong>1. Exporte e carregue sua coleção</strong><span><span class="when-open">Ocultar</span><span class="when-closed">Mostrar</span></span></summary>
+        <p>No POKECARD, abra <strong>PB → Exportar backup</strong>. Depois, clique em <strong>Importar backup</strong> acima e escolha o arquivo JSON exportado (por exemplo, <code>pokecard-backup-2026-12-04.json</code>). Esse arquivo é a lista que o executável vai pesquisar.</p>
+        <p>O programa monta a fila apenas com cartas que você possui (quantidade maior que zero) e pesquisa cada carta e acabamento em sequência. Se uma carta tiver mais de um acabamento na coleção, ele pesquisa cada um antes de passar à próxima.</p>
+        <p class="muted">O backup original não é alterado nem enviado. A pesquisa começa somente depois de carregar o arquivo e clicar em Começar / retomar.</p>
+      </details>
+      <section class="card progress-card">
+        <div class="progress-head"><h2>Andamento</h2><span id="count">0 / 0 acabamentos</span></div>
+        <div class="progress-track"><div id="progressFill"></div></div>
+        <div class="collection-value">
+          <div><strong>Valor acumulado da coleção</strong><div id="collectionValueHelp" class="muted"></div></div>
+          <strong id="collectionValue">—</strong>
+        </div>
+        <div id="backupName" class="muted">Nenhum backup carregado</div>
+        <div id="eta" class="eta" aria-live="polite"></div>
+        <div id="status" class="status" role="status">Importe seu backup para começar.</div>
+        <div class="progress-actions"><button id="openLiga" class="quiet">Abrir a Liga para entrar</button><span id="updatedAt" class="muted"></span></div>
+      </section>
+      <section class="card results-card">
+        <div class="progress-head"><h2>Últimos resultados</h2><span id="missingCount" class="muted"></span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Carta</th><th>Acabamento</th><th>Preço</th><th>Loja / estado</th></tr></thead>
+            <tbody id="results"><tr><td colspan="4" class="muted empty">Ainda não há resultados.</td></tr></tbody>
+          </table>
+        </div>
+        <details id="unmatchedPanel" hidden>
+          <summary>Cartas sem vínculo / acabamento <span id="unmatchedCount"></span></summary>
+          <ul id="unmatched"></ul>
+        </details>
+      </section>
+    </section>
+    <section class="browser-column">
+      <div class="browser-heading"><div><h2>Site da Liga Pokémon</h2><p>Entre na sua conta aqui. Se aparecer verificação, resolva-a nesta área e toque em Retomar.</p></div><span id="browserState" class="badge">Abrindo Liga…</span></div>
+      <div id="browserSlot" class="browser-slot" aria-label="Navegador embutido da Liga Pokémon"></div>
+      <div class="browser-note">A coleta consulta uma página por vez e espera de 3 a 5 segundos entre cartas. O primeiro anúncio compatível na ordem de preço da Liga é usado. Se o preço visual não puder ser lido com segurança, a pesquisa pausa nessa carta e pode ser retomada.</div>
+    </section>
+  </main>
+  <script src="renderer.js"></script>
+</body>
+</html>

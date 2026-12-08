@@ -1,0 +1,45 @@
+{
+  "name": "pokecard-liga-collection-portable",
+  "version": "1.0.28",
+  "description": "Pesquisa os menores anúncios NM em português brasileiro para os acabamentos da coleção POKECARD.",
+  "author": "POKECARD",
+  "private": true,
+  "type": "module",
+  "main": "src/main.mjs",
+  "dependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "sharp": "^0.34.5",
+    "tesseract.js": "^7.0.0"
+  },
+  "allowScripts": {
+    "sharp@0.34.5": true,
+    "tesseract.js@7.0.0": true,
+    "electron-winstaller@5.4.0": true
+  },
+  "license": "MIT",
+  "scripts": {
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "42.3.0",
+    "electron-builder": "26.8.1"
+  },
+  "build": {
+    "appId": "br.com.pokecard.liga",
+    "productName": "POKECARD Liga",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "data",
+        "to": ".",
+        "filter": [
+          "ligapokemon-browser-queue.json",
+          "ligapokemon-collection-fallback.json"
+        ]
+      }
+    ]
+  }
+}

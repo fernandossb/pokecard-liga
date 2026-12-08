@@ -1,0 +1,5 @@
+node_modules/
+dist/
+data/*
+!data/ligapokemon-browser-queue.json
+!data/ligapokemon-collection-fallback.json
